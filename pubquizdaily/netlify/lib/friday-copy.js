@@ -145,4 +145,13 @@ OPENERS.guffhead = [
   "Know the card game with the rude name? Guffhead is it, on your phone. Play GuffBot and Ms GuffBot straight away, then send a friend a link and take them on at your own pace. Last one holding cards wears the 💩.",
 ];
 
+// Manic Guffer (27 Nov 2026).
+OPENERS.manic = [
+  "Have you tried Manic Guffer? GuffBot goes down the mine, and every gold letter he stands on crumbles into his bag.",
+  "Manic Guffer is the newest Guff game: grab the letters, dodge the pixies, and spell the longest word you can at the portal.",
+  "In Manic Guffer the route is the puzzle. Which letters can you reach before the air runs out?",
+  "A new cavern every day in Manic Guffer, the same for everyone. Longest word wins; same length, fastest wins.",
+  "Warm up in the Practice Pit, then go down today's mine for real. Your first word on a real go is your score.",
+];
+
 module.exports = { QUIZ_INTROS, PQD_CARD_OPENERS, OPENERS };
