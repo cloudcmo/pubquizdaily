@@ -1,0 +1,31 @@
+{
+ "game": "manic",
+ "source": "Manic Guffer caverns 1 to 5 (23 to 27 Nov 2026), already played; never a future day. Letters and best words from manic/public/days/<n>.json",
+ "items": [
+  {
+   "prompt": "The letters in Manic Guffer No. 1, The Pasty Shaft (23 November). What is the longest word you can make?",
+   "detail": "A  C  D  E  H  I  L  M  N  O  P  R  S  T",
+   "reveal": "11 letters: ATMOSPHERIC (or CHLORINATED or CHLORINATES). Can you reach all those letters before the air runs out?"
+  },
+  {
+   "prompt": "The letters in Manic Guffer No. 2, Scone Wars (24 November). What is the longest word you can make?",
+   "detail": "A  C  E  G  H  I  L  N  O  R  S  T  T",
+   "reveal": "11 letters: CHLORINATES. Can you reach all those letters before the air runs out?"
+  },
+  {
+   "prompt": "The letters in Manic Guffer No. 3, The Pixie Ring (25 November). What is the longest word you can make?",
+   "detail": "A  D  E  F  I  L  N  O  R  S  T  U  Y",
+   "reveal": "11 letters: FLUORIDATES (or NEFARIOUSLY). Can you reach all those letters before the air runs out?"
+  },
+  {
+   "prompt": "The letters in Manic Guffer No. 4, Dartmoor Drip (26 November). What is the longest word you can make?",
+   "detail": "A  D  E  L  M  N  O  O  P  R  S  T  Y",
+   "reveal": "10 letters: POSTMODERN. Can you reach all those letters before the air runs out?"
+  },
+  {
+   "prompt": "The letters in Manic Guffer No. 5, The Wurzel Works (27 November). What is the longest word you can make?",
+   "detail": "A  C  D  E  I  L  N  O  P  R  S  T  W",
+   "reveal": "10 letters: PATRONISED (or WAINSCOTED). Can you reach all those letters before the air runs out?"
+  }
+ ]
+}

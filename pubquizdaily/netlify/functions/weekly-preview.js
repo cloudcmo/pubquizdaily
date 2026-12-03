@@ -41,6 +41,7 @@ const BANKS = {
   wordraver:  loadBank(() => require('../lib/email-banks/wordraver.json')),
   gufftumble: loadBank(() => require('../lib/email-banks/gufftumble.json')),
   whenlyfootball: loadBank(() => require('../lib/email-banks/whenlyfootball.json')),
+  manic:      loadBank(() => require('../lib/email-banks/manic.json')),
 };
 
 const BASE = 'https://pubquizdaily.com';
@@ -109,6 +110,7 @@ const WORDRAVER_URL = process.env.WORDRAVER_URL || 'https://wordraver.carlosfand
 const GUFFTUMBLE_URL = process.env.GUFFTUMBLE_URL || 'https://gufftumble.carlosfandango.net';
 const WHENLYFOOTBALL_URL = 'https://football.carlosfandango.net';
 const GUFFHEAD_URL = 'https://guffhead.carlosfandango.net';
+const MANIC_URL = 'https://manic.carlosfandango.net';
 // A new game carries a prominent NEW flash on every send dated on or before its
 // date here (a month from launch: Wordminer and Guffitaire were Carl's call on
 // 25 Sept 2026, which is also when Hexadec and W&G Daily lost theirs). It
@@ -119,7 +121,8 @@ const GUFFHEAD_URL = 'https://guffhead.carlosfandango.net';
 // Guff Tumble joined on 11 Nov 2026, at the top of every list, and took the flash off Word Raver.
 // Whenly Football and Guffhead (14 Nov 2026) carry it too; they're one-off guests, not in the rotation.
 // 15 Nov 2026: NEW came off Guff Tumble when Whenly Football joined the daily games.
-const NEW_UNTIL = { whenlyfootball: '2026-12-14', guffhead: '2026-12-14' };
+// 27 Nov 2026: Manic Guffer joined the daily games and took the flash off Whenly Football (Guffhead keeps its own).
+const NEW_UNTIL = { manic: '2026-12-21', guffhead: '2026-12-14' };
 
 // ── One-off editions, keyed by the send date (the Friday) ──
 // A week listed here changes the email's shape for that send only; every other
@@ -161,6 +164,14 @@ const EDITIONS = {
     subject: 'NEW: Whenly Football. Daily guess the year',
     lead: 'whenlyfootball',
     cards: ['guffhead'],
+  },
+  // 27 Nov 2026 (Carl): Manic Guffer joined the daily games ("highlight it in next week's email"). It leads
+  // with NEW in the subject, in what would have been a Pub Quiz Daily lead week, so the quiz is the first
+  // card and Helmet (which had this week's card) keeps the other. Words and Guff Daily leaves the rotation.
+  '2026-12-04': {
+    subject: 'NEW: Manic Guffer. A new cavern every day',
+    lead: 'manic',
+    cards: ['helmet'],
   },
 };
 
@@ -1075,6 +1086,11 @@ const FEATURES = {
     url: WHENLYFOOTBALL_URL, cta: "Take today's three",
     pitch: "Three football moments a day, from cup final winners to last-gasp escapes. Spin the dial, guess the year, and get it spot on for a goal. Then see where you finish in the league, and pick your club for the club table.",
     image: `${BASE}/email/whenlyfootball-game.jpg`, imageW: 300, imageH: 520, imageAlt: "A Whenly Football question: the scoreboard, and GuffBot on the dial waiting for your year" },
+  // 27 Nov 2026: Manic Guffer joins the daily games (leads 4 Dec, then in the rotation from 11 Dec).
+  manic: { name: 'Manic Guffer', line: 'Grab the letters, dodge the pixies', bg: '#0000c8', ink: '#ffffff', sub: '#ffe680', btnBg: '#ffd200', btnInk: '#000000',
+    url: MANIC_URL, cta: "Go down today's mine",
+    pitch: "GuffBot goes down the mine. Every gold letter he stands on crumbles into his bag, so pick your route, dodge the guardians and reach the portal with enough letters to spell a long word before the air runs out. Longest word wins, and if it's a tie, the fastest. A new cavern every day, with a Practice Pit to warm up in.",
+    image: `${BASE}/email/manic-cavern.jpg`, imageW: 300, imageH: 315, imageAlt: "A Manic Guffer cavern: 8-bit GuffBot, gold letters on the ledges, a pixie on patrol and the portal at the top" },
   guffhead: { name: 'Guffhead', line: 'The card game with the rude name', bg: '#4f46e5', ink: '#ffffff', url: GUFFHEAD_URL, cta: 'Deal me in',
     pitch: "The card game with the rude name, on your phone. Play GuffBot and Ms GuffBot straight away, then send a friend a link and take them on at your own pace. Last one holding cards wears the 💩." },
   groupie: { name: 'Groupie', line: 'Your daily four play', bg: '#6c4288', url: GROUPIE_URL, cta: "Play today's grid",
@@ -1243,7 +1259,7 @@ function buildPqdCard({ pqdOpener, taster, statText }) {
 const LEAGUE_URL = 'https://league.carlosfandango.net/';
 const CHEER_GAME_NAMES = {
   guffitaire: 'Guffitaire', pqd: 'Pub Quiz Daily', wagdaily: 'Words and Guff Daily', hexadec: 'Hexadec',
-  wordminer: 'Wordminer', whenly: 'Whenly', helmet: 'Helmet', wordraver: 'Word Raver', gufftumble: 'Guff Tumble', whenlyfootball: 'Whenly Football', groupie: 'Groupie',
+  wordminer: 'Wordminer', whenly: 'Whenly', helmet: 'Helmet', wordraver: 'Word Raver', gufftumble: 'Guff Tumble', whenlyfootball: 'Whenly Football', manic: 'Manic Guffer', groupie: 'Groupie',
   spellbound: 'Spellbound', whatword: 'What Word', guffinoes: 'Guffinoes',
 };
 async function buildCheeredPromo(fridayISO) {

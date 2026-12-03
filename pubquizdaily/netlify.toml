@@ -5,8 +5,11 @@
 [functions]
   node_bundler = "esbuild"
 
-[functions."daily-report"]
-  schedule = "0 5 * * *"
+# The 05:00 daily stats email was switched off on 27 Nov 2026 (Carl: "Now I have the stats
+# dashboard, I don't need it"; stats.carlosfandango.net does the job). The function is kept,
+# unscheduled, so it can still be run by hand. To bring it back, restore:
+#   [functions."daily-report"]
+#     schedule = "0 5 * * *"
 
 # Weekly Best-of — DST-proof. Each fires at two UTC times; the function only
 # proceeds at the correct Europe/London hour, so it stays 18:30 / 06:30 UK
