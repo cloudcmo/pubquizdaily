@@ -683,7 +683,7 @@
           <input class="signup-input" type="email" id="signupEmail" placeholder="your@email.com" />
           <button class="signup-btn" id="signupBtn" onclick="submitSignup()">Sign up</button>
         </div>
-        <p class="signup-confirm" id="signupConfirm">You're in! See you Friday. 🍺</p>
+        <p class="signup-confirm" id="signupConfirm">Nearly there! Check your inbox to confirm. 📬</p>
       </div>
     </div>
 
@@ -1282,10 +1282,10 @@
       btn.disabled = true;
       btn.textContent = 'Signing up…';
       try {
-        const res = await fetch('/.netlify/functions/subscribe', {
+        const res = await fetch('https://groupie.carlosfandango.net/api/subscribe', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email }),
+          body: JSON.stringify({ email, site: 'pubquizdaily', t: Math.round(performance.now()) }),
         });
         if (res.ok) {
           localStorage.setItem(SIGNUP_KEY, '1');
@@ -1320,10 +1320,10 @@
       btn.disabled = true;
       btn.textContent = 'Signing up…';
       try {
-        const res = await fetch('/.netlify/functions/subscribe', {
+        const res = await fetch('https://groupie.carlosfandango.net/api/subscribe', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email }),
+          body: JSON.stringify({ email, site: 'pubquizdaily', t: Math.round(performance.now()) }),
         });
         if (res.ok) {
           localStorage.setItem(SIGNUP_KEY, '1');
@@ -1331,7 +1331,7 @@
           btn.style.display = 'none';
           confirm.classList.add('visible');
           const label = document.querySelector('#emailSignup .signup-label');
-          if (label) label.textContent = "You're on the list!";
+          if (label) label.textContent = "Check your inbox to confirm!";
         } else {
           btn.disabled = false; btn.textContent = 'Sign up';
           input.placeholder = 'Something went wrong — try again';
@@ -1536,7 +1536,7 @@
       <input class="signup-bar-input" type="email" id="barEmail" placeholder="your@email.com" onkeydown="if(event.key==='Enter')submitBarSignup()" />
       <button class="signup-bar-btn" id="barBtn" onclick="submitBarSignup()">Sign up free</button>
     </div>
-    <div class="signup-bar-thanks" id="signupBarThanks" style="display:none;">You're in! See you Friday. 🍺</div>
+    <div class="signup-bar-thanks" id="signupBarThanks" style="display:none;">Nearly there! Check your inbox to confirm. 📬</div>
     <button class="signup-bar-close" onclick="closeSignupBar()" aria-label="Close">✕</button>
   </div>
 
