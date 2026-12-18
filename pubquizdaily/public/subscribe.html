@@ -118,8 +118,8 @@
 
     <div class="confirm-state" id="confirmState">
       <div class="confirm-emoji">🍺</div>
-      <p class="confirm-title">You're in! See you Friday.</p>
-      <p class="confirm-sub">Check your inbox Friday morning for<br>the Weekly Best-of.</p>
+      <p class="confirm-title">Nearly there! Check your inbox to confirm.</p>
+      <p class="confirm-sub">Tap the link in the email we just sent,<br>then look out for the Weekly Best-of on Friday.</p>
       <a class="confirm-play" href="/">Play today's questions →</a>
     </div>
   </main>
@@ -147,10 +147,10 @@
       btn.disabled = true;
       btn.textContent = 'Signing up…';
       try {
-        const res = await fetch('/.netlify/functions/subscribe', {
+        const res = await fetch('https://groupie.carlosfandango.net/api/subscribe', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email }),
+          body: JSON.stringify({ email, site: 'pubquizdaily', t: Math.round(performance.now()) }),
         });
         if (res.ok) {
           localStorage.setItem('pqd_subscribed', '1');
