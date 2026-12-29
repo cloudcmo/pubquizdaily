@@ -502,8 +502,7 @@
     .bar-tab .t-foot { text-align: center; font-size: .78rem; margin-top: 10px; }
     .final-panel.has-tab .final-score, .final-panel.has-tab .final-out-of { display: none; }
 
-    /* How you did against the pub, stamped on the tab, and last month's
-       champion on a brass plaque under it (12 Nov 2026) */
+    /* How you did against the pub, stamped on the tab (12 Nov 2026) */
     .bar-tab .t-stamp {
       display: block; width: fit-content; max-width: 100%; margin: 12px auto 2px; padding: 4px 10px;
       border: 2.5px solid #b3261e; border-radius: 4px; color: #b3261e; opacity: .9;
@@ -512,25 +511,9 @@
     }
     .bar-tab .t-stamp.still { animation: none; }
     @keyframes stampIn { from { transform: scale(2.2) rotate(-12deg); opacity: 0; } to { transform: rotate(-4deg); opacity: .9; } }
-    .plaque {
-      position: relative; max-width: 230px; margin: 0 auto 22px; padding: 9px 16px 8px; text-align: center;
-      font-family: var(--font-serif); color: #3a2709;
-      background: linear-gradient(135deg, #f3d98b 0%, #d7a640 45%, #b8862a 60%, #efd07a 100%);
-      border: 2px solid #6b4a14; border-radius: 5px;
-      box-shadow: inset 0 0 0 3px rgba(255,240,190,.55), 0 3px 0 rgba(60,40,10,.25);
-      animation: tabIn .5s ease .15s both;
-    }
-    .plaque::before, .plaque::after {
-      content: ''; position: absolute; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #fff4cf, #7a5516); box-shadow: 0 1px 0 rgba(0,0,0,.25);
-    }
-    .plaque::before { left: 6px; } .plaque::after { right: 6px; }
-    .plaque .p-k { font-size: .62rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-    .plaque .p-n { font-size: 1.55rem; font-weight: 700; letter-spacing: .1em; line-height: 1.15; }
-    .plaque .p-s { font-size: .72rem; font-style: italic; }
     @media (prefers-reduced-motion: reduce) {
       .mat-inner, .pint-beer, .pint-foam, .mat-bar i { transition: none; }
-      .pint.full .pint-spill, .pint.glug, .bar-tab, .bar-tab .t-stamp, .plaque { animation: none; }
+      .pint.full .pint-spill, .pint.glug, .bar-tab, .bar-tab .t-stamp { animation: none; }
     }
   </style>
   <script type="application/ld+json">
@@ -968,7 +951,7 @@
       startCountdown();
       initSignup();
       showBonusRound();
-      if (!isArchiveMode) { loadPubScores(); loadChamp(); }
+      if (!isArchiveMode) loadPubScores();
 
       // GUFFBOT: if this play was an assigned duty, stamp the papers (no-op otherwise)
       if (!isArchiveMode && window.GuffDuty) GuffDuty.discharge({ score: score, max: questions.length });
@@ -1015,14 +998,13 @@
         <div class="t-foot">${line}<br>Thank you, come again tomorrow</div>`;
       if (brag) stampShown = brag;
       todayBrag = brag;
-      renderPlaque(tab);
     }
 
     // ── Against the pub (12 Nov 2026) ──
     // One line, only ever a brag: "Beat 81% of the pub today" from the
     // day's score spread (record-score), or "Got the one only 14% got" from the
     // per-question stats. Nothing is said when neither is flattering.
-    let pubCounts = null, champ = null, stampShown = '', todayBrag = null;
+    let pubCounts = null, stampShown = '', todayBrag = null;
     function getBrag() {
       if (isArchiveMode || !score) return null;
       let pct = null;
@@ -1058,43 +1040,6 @@
         pubCounts = (await res.json()).counts || {};
         renderBarTab();
       } catch {}
-    }
-
-    // Last month's Pub Quiz champion, from the league's month table. Cached for
-    // the calendar month, so it is one small fetch per player per month.
-    async function loadChamp() {
-      const m = todayISO.slice(0, 7);
-      try {
-        const c = JSON.parse(localStorage.getItem('pqd_champ') || 'null');
-        if (c && c.m === m) { champ = c; renderBarTab(); return; }
-      } catch {}
-      try {
-        const r = await fetch('https://groupie.fun/api/league?mode=month');
-        if (!r.ok) return;
-        const j = await r.json();
-        const top = j.champs && j.champs.pqd && j.champs.pqd[0];
-        if (!top || !top.initials || !j.prev || !j.prev.from) return;
-        champ = {
-          m, ini: top.initials, avg: top.avg, of: top.of, days: top.days,
-          month: new Date(j.prev.from + 'T12:00:00').toLocaleDateString('en-GB', { month: 'long' }),
-        };
-        try { localStorage.setItem('pqd_champ', JSON.stringify(champ)); } catch {}
-        renderBarTab();
-      } catch {}
-    }
-
-    function renderPlaque(tab) {
-      let pl = document.getElementById('pubPlaque');
-      if (!champ) { if (pl) pl.remove(); return; }
-      if (!pl) {
-        pl = document.createElement('div');
-        pl.id = 'pubPlaque'; pl.className = 'plaque';
-        tab.insertAdjacentElement('afterend', pl);
-      }
-      const ini = String(champ.ini).replace(/[^A-Za-z0-9]/g, '').slice(0, 4).toUpperCase();
-      const avg = champ.of ? `${champ.avg}/${champ.of} a night` : `${champ.avg} a night`;
-      pl.innerHTML = `<div class="p-k">${champ.month} champion</div><div class="p-n">${ini}</div><div class="p-s">${avg} &middot; ${champ.days} visits</div>`;
-      pl.setAttribute('aria-label', `The Guff Arms ${champ.month} champion: ${ini}`);
     }
 
     function restoreProgress() {
