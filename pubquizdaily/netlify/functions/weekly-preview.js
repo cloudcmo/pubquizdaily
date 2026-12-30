@@ -75,14 +75,14 @@ const ANTHROPIC_VERSION = '2023-06-01';
 const ANTHROPIC_MODELS = [process.env.ANTHROPIC_MODEL, 'claude-haiku-4-5', 'claude-sonnet-4-5'].filter(Boolean);
 
 // ── What Word promo (best-effort; never blocks the main email) ──
-const WHATWORD_URL = process.env.WHATWORD_URL || 'https://what-word.carl-b82.workers.dev';
+const WHATWORD_URL = process.env.WHATWORD_URL || 'https://whatword.carlosfandango.net';
 // The What Word admin token lets the Thursday-evening build read FRIDAY's
 // puzzle (the API refuses future dates to everyone else). Set this on the
 // Netlify site: WHATWORD_ADMIN_TOKEN = contents of whatword's .admin-token.
 const WHATWORD_ADMIN_TOKEN = process.env.WHATWORD_ADMIN_TOKEN;
 
 // ── Groupie promo (best-effort; never blocks the main email) ──
-const GROUPIE_URL = process.env.GROUPIE_URL || 'https://groupie.fun';
+const GROUPIE_URL = process.env.GROUPIE_URL || 'https://groupie.carlosfandango.net';
 // The Groupie admin token lets the Thursday-evening build read FRIDAY's grid
 // (the API refuses future dates to everyone else). Set this on the Netlify
 // site: GROUPIE_ADMIN_TOKEN = contents of groupie's .admin-token.
@@ -100,7 +100,7 @@ const GROUPIE_ADMIN_TOKEN = process.env.GROUPIE_ADMIN_TOKEN;
 // WAGDAILY_ADMIN_TOKEN on this Netlify site (the same one the daily report uses).
 const WAGDAILY_URL = process.env.WAGDAILY_URL || 'https://wordsandguff.carlosfandango.net';
 const WAGDAILY_ADMIN_TOKEN = process.env.WAGDAILY_ADMIN_TOKEN;
-const SPELLBOUND_URL = process.env.SPELLBOUND_URL || 'https://spellbounddaily.co.uk';
+const SPELLBOUND_URL = process.env.SPELLBOUND_URL || 'https://spellbound.carlosfandango.net';
 const GUFFINOES_URL = process.env.GUFFINOES_URL || 'https://guffinoes.carlosfandango.net';
 const HEXADEC_URL = process.env.HEXADEC_URL || 'https://hexadec.carlosfandango.net';
 const WORDMINER_URL = process.env.WORDMINER_URL || 'https://wordminer.carlosfandango.net';
@@ -239,7 +239,7 @@ function subjectFor(fridayISO, subjectQ) {
 }
 
 // ── Whenly promo (best-effort; never blocks the main email) ──
-const WHENLY_URL = 'https://whenly.co.uk';
+const WHENLY_URL = 'https://whenly.carlosfandango.net';
 // The same published Google Sheet CSV the Whenly site reads live. Overridable
 // via env in case the publish URL ever changes.
 const WHENLY_CSV_URL = process.env.WHENLY_CSV_URL ||

@@ -24,10 +24,10 @@
 //              Friday email brought, per game)
 //   Weekly   — this site's blob quiz-stats/weekly-{date}-play (Best-of plays)
 
-const WHATWORD_URL = process.env.WHATWORD_URL || 'https://what-word.carl-b82.workers.dev';
-const GROUPIE_URL  = process.env.GROUPIE_URL  || 'https://groupie.fun';
+const WHATWORD_URL = process.env.WHATWORD_URL || 'https://whatword.carlosfandango.net';
+const GROUPIE_URL  = process.env.GROUPIE_URL  || 'https://groupie.carlosfandango.net';
 const WAGDAILY_URL = process.env.WAGDAILY_URL || 'https://wordsandguff.carlosfandango.net';
-const SPELLBOUND_URL = process.env.SPELLBOUND_URL || 'https://spellbounddaily.co.uk';
+const SPELLBOUND_URL = process.env.SPELLBOUND_URL || 'https://spellbound.carlosfandango.net';
 const GUFFINOES_URL = process.env.GUFFINOES_URL || 'https://guffinoes.carlosfandango.net';
 const HEXADEC_URL = process.env.HEXADEC_URL || 'https://hexadec.carlosfandango.net';
 const WORDRAVER_URL = process.env.WORDRAVER_URL || 'https://wordraver.carlosfandango.net';
@@ -422,7 +422,7 @@ function buildHtml({ yesterdayLabel, pqd, whenly, whatword, groupie, wagdaily, s
       </table>
       ${linkLine}
       ${weeklyLine}
-      ${sources ? '' : '<div style="font-size:11px;color:#c0622e;margin-top:8px;">Sources API unreachable — groupie.fun/api/sources</div>'}
+      ${sources ? '' : '<div style="font-size:11px;color:#c0622e;margin-top:8px;">Sources API unreachable — groupie.carlosfandango.net/api/sources</div>'}
     </div>`;
 
   // PQD card, with its per-question table when available.
@@ -445,9 +445,9 @@ function buildHtml({ yesterdayLabel, pqd, whenly, whatword, groupie, wagdaily, s
     : gameCard('Pub Quiz Daily', '#4a7c59', 'pubquizdaily.com', tile(null, 'unreachable', 'big'));
 
   const whenlyCard = whenly
-    ? gameCard('Whenly', '#c9772f', 'whenly.co.uk',
+    ? gameCard('Whenly', '#c9772f', 'whenly.carlosfandango.net',
         tile(whenly.players, 'players', 'big') + tile(whenly.avgScore === null ? null : whenly.avgScore + '/50', 'avg score') + tile(whenly.perfects, '🎯 perfects') + tile(whenly.shares, 'shares'))
-    : gameCard('Whenly', '#c9772f', 'whenly.co.uk', tile(null, 'unreachable', 'big'));
+    : gameCard('Whenly', '#c9772f', 'whenly.carlosfandango.net', tile(null, 'unreachable', 'big'));
 
   const wwCard = whatword
     ? gameCard('What Word', '#ff48b0', 'what-word',
@@ -456,10 +456,10 @@ function buildHtml({ yesterdayLabel, pqd, whenly, whatword, groupie, wagdaily, s
     : gameCard('What Word', '#ff48b0', 'what-word', tile(null, 'unreachable', 'big'), queueLine(wwQueue, 14, 'Weekly What Word top-up'));
 
   const groupieCard = groupie
-    ? gameCard('Groupie', '#00c2cc', 'groupie.fun',
+    ? gameCard('Groupie', '#00c2cc', 'groupie.carlosfandango.net',
         tile(groupie.players, 'players', 'big') + tile(groupie.solveRate === null || groupie.solveRate === undefined ? null : groupie.solveRate + '%', 'solved it') + tile(groupie.avgMistakes ?? null, 'avg slips') + tile(groupie.allTime ? groupie.allTime.players : null, 'all-time plays'),
         queueLine(groupieQueue, 8, 'Groupie weekly grids'))
-    : gameCard('Groupie', '#00c2cc', 'groupie.fun', tile(null, 'unreachable', 'big'), queueLine(groupieQueue, 8, 'Groupie weekly grids'));
+    : gameCard('Groupie', '#00c2cc', 'groupie.carlosfandango.net', tile(null, 'unreachable', 'big'), queueLine(groupieQueue, 8, 'Groupie weekly grids'));
 
   // Words and Guff Daily (took Twentee's place 20 Sept 2026): how many found the day's best
   // play, and the board's best under the tiles. boardsThrough is when the puzzle files run out.
@@ -470,9 +470,9 @@ function buildHtml({ yesterdayLabel, pqd, whenly, whatword, groupie, wagdaily, s
     : gameCard('Words and Guff Daily', '#0E4F58', 'wordsandguff.carlosfandango.net', tile(null, 'unreachable', 'big'));
 
   const spellboundCard = spellbound
-    ? gameCard('Spellbound', '#2563c9', 'spellbounddaily.co.uk',
+    ? gameCard('Spellbound', '#2563c9', 'spellbound.carlosfandango.net',
         tile(spellbound.players, 'players', 'big') + tile(spellbound.completionRate === null || spellbound.completionRate === undefined ? null : spellbound.completionRate + '%', 'cleared the day') + tile(spellbound.avgWords ?? null, 'avg words') + tile(spellbound.allTime ? spellbound.allTime.players : null, 'all-time plays'))
-    : gameCard('Spellbound', '#2563c9', 'spellbounddaily.co.uk', tile(null, 'unreachable', 'big'));
+    : gameCard('Spellbound', '#2563c9', 'spellbound.carlosfandango.net', tile(null, 'unreachable', 'big'));
 
   // Guffinoes reports dominoes down and points, not a word count — the day is
   // "how much of the bag went down", so that is the rate worth watching.
