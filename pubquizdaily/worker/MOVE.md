@@ -7,7 +7,8 @@ The domain's DNS is already on Cloudflare. The email records (iCloud, Resend) ar
    workers.dev address. `STORE_MODE` is `netlify`, so it shows the real numbers. `EMAIL_TIMERS` is `off`.
 2. **Check it** at the workers.dev address. Read only: answering there counts in the real numbers.
 3. **Switch the domain.** Friday after 08:15 UK to Wednesday, never between Thursday's preview (18:30) and Friday's
-   send (06:30). Uncomment `routes` in wrangler.jsonc and deploy; say yes to replacing the DNS records.
+   send (06:30). Run `scripts/switch-domain.sh`; say yes to replacing the DNS records. Then uncomment `routes` in
+   wrangler.jsonc and push, so later deploys keep the domain.
    Visitors still reaching Netlify for a few minutes are fine: both hosts share the same numbers.
    Undo: remove both custom domains from the Worker, then restore DNS (DNS only, grey cloud):
    A `pubquizdaily.com` 35.157.26.135 and 63.176.8.218 (or whatever is recorded on the day), CNAME `www` pubquizdaily.netlify.app.
