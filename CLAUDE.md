@@ -19,3 +19,10 @@ with Whenly). Pushes to `staging` are branch deploys and cost nothing.
   preview runs from whatever is live on `main`.
 - Cross-game changes (Guff bar etc.) that touch this repo: push to `staging`
   here even when the Cloudflare games deploy straight away.
+
+## Questions: topped up monthly
+
+- The game reads the `multi` tab of the Google Sheet live. An empty day shows players an error page.
+- A monthly scheduled Claude task writes new questions from the Tom Cobley archive (D1 `quiz-archive`), appends them to `pubquizdaily/question-drafts.json` and pushes to `staging`. It uses Carl's Claude subscription. Never use the Anthropic API for this.
+- That push runs `.github/workflows/load-questions.yml`, which checks the drafts, writes them to the sheet and adds pictures. It needs the `PQD_SHEET_CONFIG` repository secret (the contents of `image-search.config.json`).
+- `.github/workflows/question-stock.yml` opens an issue if fewer than 14 days are left.

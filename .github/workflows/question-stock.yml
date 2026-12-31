@@ -1,0 +1,35 @@
+name: Pub Quiz Daily question stock check
+
+# If the sheet runs dry, players get an error page. This asks the live site once
+# a day and opens an issue, which alerts Carl in the GitHub app, when fewer than
+# 14 days of questions are left. Free GitHub runner: no deploy, no API credits.
+on:
+  schedule:
+    - cron: "23 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: count
+        run: |
+          node pubquizdaily/scripts/check-stock.js --days=14 > stock.txt
+          cat stock.txt
+          cat stock.txt >> "$GITHUB_OUTPUT"
+      - name: Open an issue if stock is low
+        if: ${{ fromJSON(steps.count.outputs.left) < 14 }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LEFT: ${{ steps.count.outputs.left }}
+          GAP: ${{ steps.count.outputs.first_gap }}
+        run: |
+          TITLE="Pub Quiz Daily questions running out"
+          OPEN=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$TITLE in:title" --json number --jq 'length')
+          if [ "$OPEN" != "0" ]; then echo "Issue already open."; exit 0; fi
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "Only $LEFT full day(s) of questions left. The first empty day is $GAP. Ask Claude to run the Pub Quiz Daily monthly question top-up, and check that the 'Load questions into the sheet' action is passing. Close this once it's done."

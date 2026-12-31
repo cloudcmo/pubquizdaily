@@ -12,6 +12,8 @@
     "add-images": "node scripts/add-images.js",
     "assign-weekly": "node scripts/assign-weekly.js",
     "draft-questions": "node scripts/draft-questions.js",
+    "check-drafts": "node scripts/check-drafts.js",
+    "check-stock": "node scripts/check-stock.js",
     "backfill-images": "node scripts/backfill-images.js"
   },
   "dependencies": {

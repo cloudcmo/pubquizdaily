@@ -108,6 +108,7 @@ async function main() {
   }
 
   if (!DRY_RUN) {
+    await ensureRows(config.sheetId, accessToken, sheetId, Math.max(...drafts.map(d => d.row)));
     if (dateUpdates.length) await batchWriteValues(config.sheetId, accessToken, dateUpdates, 'USER_ENTERED');
     if (valueUpdatesRaw.length) await batchWriteValues(config.sheetId, accessToken, valueUpdatesRaw, 'RAW');
     if (dayStartRows.length) await drawDayLines(config.sheetId, accessToken, sheetId, dayStartRows);
@@ -184,6 +185,25 @@ async function getTabId(sheetId, accessToken, tabName) {
   const tab = (data.sheets || []).find(s => s.properties && s.properties.title === tabName);
   if (!tab) throw new Error(`Could not find a tab named "${tabName}"`);
   return tab.properties.sheetId;
+}
+
+// The tab has a fixed number of rows, and writing past the last one fails.
+// Add rows at the bottom when a batch needs more. Nothing existing moves.
+async function ensureRows(sheetId, accessToken, tabId, neededRow) {
+  const base = `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}`;
+  const headers = { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' };
+  const res = await fetch(`${base}?fields=sheets.properties(sheetId,gridProperties.rowCount)`, { headers });
+  if (!res.ok) throw new Error(`Failed to read the tab size: ${await res.text()}`);
+  const tab = (await res.json()).sheets.find(s => s.properties.sheetId === tabId);
+  const missing = neededRow - tab.properties.gridProperties.rowCount;
+  if (missing <= 0) return;
+  const add = await fetch(`${base}:batchUpdate`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ requests: [{ appendDimension: { sheetId: tabId, dimension: 'ROWS', length: missing } }] }),
+  });
+  if (!add.ok) throw new Error(`Failed to add rows: ${await add.text()}`);
+  console.log(`  • added ${missing} empty row(s) at the bottom of the tab`);
 }
 
 async function fetchSheetRows(sheetId, accessToken) {
