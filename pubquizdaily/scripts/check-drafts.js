@@ -32,9 +32,9 @@ drafts.forEach((d, i) => {
   if (new Set(['A', 'B', 'C', 'D'].map(l => norm(d[l]))).size !== 4) errors.push(`${at}: two options are the same`);
   // Three rows a day, so rows and dates must move in step. Gaps are fine: some
   // days (like the ones the Christmas swap moved) exist only in the sheet.
-  const dayStart = drafts.find(x => x.date === d.date).row;
+  const slot = drafts.slice(0, i).filter(x => x.date === d.date).length;
   const days = Math.round((Date.parse(d.date) - Date.parse(drafts[0].date)) / 864e5);
-  if (dayStart !== drafts[0].row + days * 3) errors.push(`${at}: row and date are out of step`);
+  if (d.row !== drafts[0].row + days * 3 + slot) errors.push(`${at}: row and date are out of step`);
 });
 for (const [date, n] of Object.entries(perDay)) if (n !== 3) errors.push(`${date}: ${n} questions, should be 3`);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
