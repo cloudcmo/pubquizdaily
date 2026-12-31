@@ -1,0 +1,30 @@
+{
+  "name": "pubquizdaily",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "pubquizdaily", "database_id": "9a3c0f70-236e-4623-887f-71956d1f55c7" }
+  ],
+  // Days by name: Cloudflare counts Sunday as 1, unlike Netlify.
+  "triggers": { "crons": ["30 17,18 * * THU", "30 5,6 * * FRI", "0 7,8 * * FRI"] },
+  "vars": {
+    "NETLIFY_SITE_ID": "82799e38-5096-43d7-8df1-bf0aae7e9210", // an address, not a secret
+    "STORE_MODE": "netlify", // "d1" once the numbers are copied (see worker/store.mjs)
+    "EMAIL_TIMERS": "off"    // "on" once Netlify's timers are removed
+  },
+  // Added at the switchover, not before:
+  // "routes": [
+  //   { "pattern": "pubquizdaily.com", "custom_domain": true },
+  //   { "pattern": "www.pubquizdaily.com", "custom_domain": true }
+  // ],
+  "observability": { "enabled": true }
+}

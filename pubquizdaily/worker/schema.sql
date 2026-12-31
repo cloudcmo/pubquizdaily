@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS kv (
+  store TEXT NOT NULL,
+  key TEXT NOT NULL,
+  value TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  PRIMARY KEY (store, key)
+) WITHOUT ROWID;
