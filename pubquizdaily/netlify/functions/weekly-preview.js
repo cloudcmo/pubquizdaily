@@ -246,6 +246,7 @@ const WHENLY_CSV_URL = process.env.WHENLY_CSV_URL ||
   'https://docs.google.com/spreadsheets/d/e/2PACX-1vRKuWEwG1PTSq_Dw__0dwml7T-1tyo7803kRMp_-SMlyxflp1x4MjUZw9HNUKfUysfwoPtOAjLrIwHn/pub?output=csv';
 
 exports.handler = async function() {
+  if (require('../lib/host').retired()) return { statusCode: 410, body: 'Moved to Cloudflare' };
   // ── DST-proof gate: only the ~18:xx UK firing proceeds ──
   if (londonHour() !== 18) {
     console.log(`weekly-preview: not the 18:00 UK hour (London hour ${londonHour()}) — skipping`);

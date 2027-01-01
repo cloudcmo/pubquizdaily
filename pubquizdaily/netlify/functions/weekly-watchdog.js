@@ -20,6 +20,7 @@
 const wb = require('./weekly-broadcast');
 
 exports.handler = async function() {
+  if (require('../lib/host').retired()) return { statusCode: 410, body: 'Moved to Cloudflare' };
   if (wb.londonHour() !== 8) {
     console.log(`weekly-watchdog: not the 08:00 UK hour — skipping`);
     return { statusCode: 200, body: 'Not the scheduled UK hour' };
