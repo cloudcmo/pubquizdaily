@@ -15,6 +15,7 @@
 // built), it emails the admin so a silent no-send is never a surprise.
 
 exports.handler = async function() {
+  if (require('../lib/host').retired()) return { statusCode: 410, body: 'Moved to Cloudflare' };
   if (londonHour() !== 6) {
     console.log(`weekly-broadcast: not the 06:00 UK hour (London hour ${londonHour()}) — skipping`);
     return { statusCode: 200, body: 'Not the scheduled UK hour' };
@@ -70,6 +71,7 @@ function readEnv() {
 // { ok, status, error? } where status is one of:
 // already-sent | cancelled | nothing-built | dry-run | sent | failed.
 async function runBroadcast({ RESEND_API_KEY, SEGMENT_ID, SITE_ID, TOKEN, REPORT_EMAIL, DRY_RUN, SHEET_ID, API_KEY, fridayISO, ignoreCancel }) {
+  if (require('../lib/host').retired()) return { ok: false, status: 'moved to Cloudflare' };
   // De-dupe (retries / double-fire).
   if (await blobExists(SITE_ID, TOKEN, `weekly-sent-${fridayISO}`)) {
     return { ok: true, status: 'already-sent' };

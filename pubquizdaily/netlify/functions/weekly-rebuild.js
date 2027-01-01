@@ -13,6 +13,7 @@
 const wp = require('./weekly-preview');
 
 exports.handler = async function(event) {
+  if (require('../lib/host').retired()) return { statusCode: 410, body: 'Moved to Cloudflare' };
   const params = (event && event.queryStringParameters) || {};
   const REBUILD_TOKEN = process.env.WEEKLY_REBUILD_TOKEN || process.env.WEEKLY_CANCEL_TOKEN;
   if (!REBUILD_TOKEN || params.token !== REBUILD_TOKEN) {
