@@ -1,0 +1,49 @@
+name: Load questions into the sheet
+
+# When new questions land in question-drafts.json on staging, write them into
+# the Google Sheet the game reads, then find pictures for them. The game reads
+# the sheet live, so this needs no Netlify deploy. No Anthropic API involved.
+#
+# Needs one repository secret, PQD_SHEET_CONFIG: the whole contents of
+# image-search.config.json (kept out of git) from Carl's Mac.
+on:
+  push:
+    branches: [staging]
+    paths:
+      - "pubquizdaily/question-drafts.json"
+      - ".github/workflows/load-questions.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: load-questions
+
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pubquizdaily
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: staging
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check the drafts
+        run: node scripts/check-drafts.js
+      - name: Write them to the sheet and add pictures
+        env:
+          PQD_SHEET_CONFIG: ${{ secrets.PQD_SHEET_CONFIG }}
+        run: |
+          if [ -z "$PQD_SHEET_CONFIG" ]; then
+            echo "::error::The PQD_SHEET_CONFIG secret is not set, so nothing was written."
+            exit 1
+          fi
+          trap 'rm -f image-search.config.json' EXIT
+          printf '%s' "$PQD_SHEET_CONFIG" > image-search.config.json
+          node scripts/draft-questions.js
+          node scripts/add-images.js --limit=180
