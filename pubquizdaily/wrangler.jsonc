@@ -21,10 +21,13 @@
     "STORE_MODE": "netlify", // "d1" once the numbers are copied (see worker/store.mjs)
     "EMAIL_TIMERS": "off"    // "on" once Netlify's timers are removed
   },
-  // Added at the switchover, not before:
-  // "routes": [
-  //   { "pattern": "pubquizdaily.com", "custom_domain": true },
-  //   { "pattern": "www.pubquizdaily.com", "custom_domain": true }
-  // ],
+  // Routes, not custom domains: Cloudflare won't attach a custom domain while the
+  // Netlify DNS records exist, and deleting them first would mean an outage. These
+  // do nothing until the two DNS records are set to Proxied (orange cloud), and
+  // setting them back to DNS only returns the site to Netlify.
+  "routes": [
+    { "pattern": "pubquizdaily.com/*", "zone_name": "pubquizdaily.com" },
+    { "pattern": "www.pubquizdaily.com/*", "zone_name": "pubquizdaily.com" }
+  ],
   "observability": { "enabled": true }
 }
