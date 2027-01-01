@@ -18,8 +18,8 @@
   "triggers": { "crons": ["30 17,18 * * THU", "30 5,6 * * FRI", "0 7,8 * * FRI"] },
   "vars": {
     "NETLIFY_SITE_ID": "82799e38-5096-43d7-8df1-bf0aae7e9210", // an address, not a secret
-    "STORE_MODE": "netlify", // "d1" once the numbers are copied (see worker/store.mjs)
-    "EMAIL_TIMERS": "off"    // "on" once Netlify's timers are removed
+    "STORE_MODE": "d1",      // see worker/store.mjs
+    "EMAIL_TIMERS": "on"     // the Friday email
   },
   // Routes, not custom domains: Cloudflare won't attach a custom domain while the
   // Netlify DNS records exist, and deleting them first would mean an outage. These

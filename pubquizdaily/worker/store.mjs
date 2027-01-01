@@ -13,6 +13,8 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 
 const PREFIX = 'https://api.netlify.com/api/v1/blobs/';
 export const STORES = ['quiz-stats', 'quiz-shares', 'quiz-scores', 'quiz-meta', 'weekly-picks'];
+globalThis.PQD_ON_CLOUDFLARE = true; // see netlify/lib/host.js
+
 // The functions refuse to run without a Netlify token. Once storage lives here
 // there is nothing for it to open, so a placeholder keeps them happy.
 if (process.env.STORE_MODE === 'd1') process.env.NETLIFY_API_TOKEN ||= 'not-needed';

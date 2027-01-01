@@ -110,6 +110,12 @@ async function handle(request, env) {
     return copyStore(env, url.searchParams.get('store'), Math.max(0, +url.searchParams.get('offset') || 0), 100);
   }
 
+  // Can the Resend key do everything the Friday email needs? Yes or no only.
+  if (path === '/admin/resend-check') {
+    const res = await fetch('https://api.resend.com/broadcasts', { headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}` } });
+    return Response.json({ ok: res.ok, status: res.status });
+  }
+
   return page(request, env, url, path);
 }
 
